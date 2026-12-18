@@ -2,7 +2,7 @@ import { MetadataRoute } from "next";
 import { gql } from "@apollo/client";
 import { getClient } from "@/lib/apollo-client";
 
-const BASE_URL = "https://philoart.io";
+const BASE_URL = "https://curay.org";
 
 // Otherwise it is rendered once at build time and new photos never show up
 export const revalidate = 3600;

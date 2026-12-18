@@ -7,6 +7,6 @@ export default function robots(): MetadataRoute.Robots {
       allow: "/",
       disallow: ["/signin", "/signup", "/create", "/user/edit", "/search"],
     },
-    sitemap: "https://philoart.io/sitemap.xml",
+    sitemap: "https://curay.org/sitemap.xml",
   };
 }

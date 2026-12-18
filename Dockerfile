@@ -1,5 +1,5 @@
 # syntax=docker/dockerfile:1
-# Next.js standalone server for philoart.io. See deploy/stack.yml.
+# Next.js standalone server for curay.org. See deploy/stack.yml.
 FROM node:22-slim AS build
 WORKDIR /app
 COPY package.json package-lock.json ./

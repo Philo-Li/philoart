@@ -242,7 +242,7 @@ export default function ProfileClient({ initialUser, username }: Props) {
                   <Card key={collection.id}>
                     <Link href={`/collection/${collection.id}`} className="view zoom overlay">
                       <img
-                        src={collection.cover || "https://cdn.philoart.io/700x700/8/FS4MIHl-LbgSc25.jpg"}
+                        src={collection.cover || "https://cdn.curay.org/700x700/8/FS4MIHl-LbgSc25.jpg"}
                         className="max-height-30"
                         alt={collection.title}
                       />

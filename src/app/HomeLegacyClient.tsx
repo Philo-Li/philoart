@@ -16,17 +16,17 @@ const homeCategories = [
   {
     id: "YddPZXbgHkBRf4MVkDpXM",
     title: "Photograph",
-    cover: "https://cdn.philoart.io/700x700/8/FS4MIHl-LbgSc25.jpg",
+    cover: "https://cdn.curay.org/700x700/8/FS4MIHl-LbgSc25.jpg",
   },
   {
     id: "eEWmzhJf3hR7E0NiJU98l",
     title: "Paintings",
-    cover: "https://cdn.philoart.io/1200x1200/8/FS4MIHl-MK0Dc80.jpg",
+    cover: "https://cdn.curay.org/1200x1200/8/FS4MIHl-MK0Dc80.jpg",
   },
   {
     id: "yibOLLFlIQtchyC6b5osL",
     title: "Digital Art",
-    cover: "https://cdn.philoart.io/1200x1200/c/FS4MIHl-sfW8jH_.jpg",
+    cover: "https://cdn.curay.org/1200x1200/c/FS4MIHl-sfW8jH_.jpg",
   },
 ];
 
@@ -79,7 +79,7 @@ function CollectionsTab() {
           className="group relative block overflow-hidden rounded-lg"
         >
           <Image
-            src={collection.cover || "https://cdn.philoart.io/700x700/8/FS4MIHl-LbgSc25.jpg"}
+            src={collection.cover || "https://cdn.curay.org/700x700/8/FS4MIHl-LbgSc25.jpg"}
             alt={collection.title}
             width={700}
             height={460}
@@ -110,7 +110,7 @@ export default function HomeLegacyClient() {
       {/* Hero */}
       <section className="relative h-[75vh] min-h-[520px] max-h-[800px] overflow-hidden">
         <Image
-          src="https://cdn.philoart.io/original/b/0yPxewc-t8bbaTS4.jpg"
+          src="https://cdn.curay.org/original/b/0yPxewc-t8bbaTS4.jpg"
           alt="PhiloArt Hero"
           fill
           className="object-cover scale-105"

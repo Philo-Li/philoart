@@ -53,7 +53,7 @@ function CollectionSection({
             <Card key={collection.id}>
               <Link href={`/collection/${collection.id}`} className="view zoom overlay">
                 <Image
-                  src={collection.cover || "https://cdn.philoart.io/700x700/8/FS4MIHl-LbgSc25.jpg"}
+                  src={collection.cover || "https://cdn.curay.org/700x700/8/FS4MIHl-LbgSc25.jpg"}
                   width={700}
                   height={460}
                   className="max-height-30"

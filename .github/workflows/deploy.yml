@@ -40,9 +40,9 @@ jobs:
           cache-from: type=gha,scope=web
           cache-to: type=gha,mode=max,scope=web
           build-args: |
-            NEXT_PUBLIC_GRAPHQL_URI=https://api.philoart.io/graphql
-            NEXT_PUBLIC_REST_API=https://api.philoart.io/api
-            NEXT_PUBLIC_SITE_URL=https://philoart.io
+            NEXT_PUBLIC_GRAPHQL_URI=https://api.curay.org/graphql
+            NEXT_PUBLIC_REST_API=https://api.curay.org/api
+            NEXT_PUBLIC_SITE_URL=https://curay.org
 
       - name: Deploy to Tokyo
         env:

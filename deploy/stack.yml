@@ -4,7 +4,7 @@
 #     -c /opt/apps/philoart-web/stack.yml philoart-web
 # After that, pushes to main deploy through the Tokyo deploy hook
 # (.github/workflows/deploy.yml). NEXT_PUBLIC_* are baked in at build time.
-# Pages render on the server from api.philoart.io (philoart_api on the same swarm).
+# Pages render on the server from api.curay.org (philoart_api on the same swarm).
 services:
   web:
     image: ${IMAGE}
@@ -31,10 +31,10 @@ services:
         deploy.hook.image: ghcr.io/philo-li/philoart-web
         traefik.enable: "true"
         traefik.swarm.network: dokploy-network
-        traefik.http.routers.philoart-web-http.rule: Host(`philoart.io`)
+        traefik.http.routers.philoart-web-http.rule: Host(`curay.org`)
         traefik.http.routers.philoart-web-http.entrypoints: web
         traefik.http.routers.philoart-web-http.middlewares: redirect-to-https@file
-        traefik.http.routers.philoart-web.rule: Host(`philoart.io`)
+        traefik.http.routers.philoart-web.rule: Host(`curay.org`)
         traefik.http.routers.philoart-web.entrypoints: websecure
         traefik.http.routers.philoart-web.tls.certresolver: letsencrypt
         traefik.http.routers.philoart-web.service: philoart-web
