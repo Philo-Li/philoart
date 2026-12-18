@@ -1,6 +1,6 @@
 # PhiloArt 官网部署与运维（含 Vercel → 东京迁移记录）
 
-> 本文说明 `philoart.io` 的部署方式、环境变量、日志和回滚，并记录 2026-11-20 从 Vercel 迁到东京机的完整过程。
+> 本文说明 `curay.org` 的部署方式、环境变量、日志和回滚，并记录 2026-11-20 从 Vercel 迁到东京机的完整过程。
 >
 > 最后更新：2026-11-20（从 Vercel 迁到 AWS 东京，Next.js standalone 服务）
 
@@ -16,9 +16,9 @@
 | 镜像 | `ghcr.io/philo-li/philoart-web:<commit sha>`，基础镜像 `node:22-slim` |
 | 栈文件 | 仓库里的 `deploy/stack.yml`，东京机上的副本在 `/opt/apps/philoart-web/stack.yml` |
 | 入口 | 东京机上的 Traefik（80/443），按域名转发，证书由 Let's Encrypt 自动签发 |
-| 域名 | 只有 `philoart.io`；`www.philoart.io` 没有 DNS 记录，未配置 |
+| 域名 | 只有 `curay.org`；`www.curay.org` 没有 DNS 记录，未配置 |
 
-数据都来自后端 `https://api.philoart.io`（独立仓库 `Philo-Li/philo-art-backend`，swarm 服务 `philoart_api`，同一台机器）：
+数据都来自后端 `https://api.curay.org`（独立仓库 `Philo-Li/philo-art-backend`，swarm 服务 `philoart_api`，同一台机器）：
 
 - **服务端**：照片页 `/photo/[id]`、作者页 `/[username]`、合集页 `/collection/[id]` 在服务端请求 GraphQL，把标题、描述和 OG 图写进 HTML，每 60 秒刷新一次（ISR）。`sitemap.xml` 每小时重新生成。
 - **浏览器**：登录、上传、编辑资料、搜索直接请求 API，token 存在 localStorage。
@@ -69,9 +69,9 @@ sudo docker service rollback philoart-web_web
 
 | 变量 | 当前值 | 用途 |
 |---|---|---|
-| `NEXT_PUBLIC_GRAPHQL_URI` | `https://api.philoart.io/graphql` | 服务端渲染和浏览器共用的 GraphQL 地址 |
-| `NEXT_PUBLIC_REST_API` | `https://api.philoart.io/api` | 图片上传（`src/lib/upload.ts`） |
-| `NEXT_PUBLIC_SITE_URL` | `https://philoart.io` | SEO 用的站点地址 |
+| `NEXT_PUBLIC_GRAPHQL_URI` | `https://api.curay.org/graphql` | 服务端渲染和浏览器共用的 GraphQL 地址 |
+| `NEXT_PUBLIC_REST_API` | `https://api.curay.org/api` | 图片上传（`src/lib/upload.ts`） |
+| `NEXT_PUBLIC_SITE_URL` | `https://curay.org` | SEO 用的站点地址 |
 
 `NEXT_PUBLIC_PHILOART_ADMIN` 没有设置，代码里默认是 `philo`。GA 的 ID（`G-1966J4GV9R`）直接写在 `src/app/layout.tsx` 里，不用另外配置。
 
@@ -99,13 +99,13 @@ sudo docker service logs --since 10m philoart_api         # 后端
 不经过 DNS，直接测源站：
 
 ```bash
-curl -s --resolve philoart.io:443:18.180.139.90 -o /dev/null -w '%{http_code}\n' https://philoart.io/philo
+curl -s --resolve curay.org:443:18.180.139.90 -o /dev/null -w '%{http_code}\n' https://curay.org/philo
 ```
 
 检查 sitemap 的条数（迁移时为 461）：
 
 ```bash
-curl -s https://philoart.io/sitemap.xml | grep -o '<loc>' | wc -l
+curl -s https://curay.org/sitemap.xml | grep -o '<loc>' | wc -l
 ```
 
 ## 6. DNS 与证书
@@ -114,7 +114,7 @@ DNS 在 Cloudflare：
 
 | 记录 | 类型 | 值 | Cloudflare 代理 |
 |---|---|---|---|
-| `philoart.io` | A | `18.180.139.90` | 关（仅 DNS） |
+| `curay.org` | A | `18.180.139.90` | 关（仅 DNS） |
 | `api` | A | `18.180.139.90` | 关（迁移前已是这样） |
 
 代理必须关着：Traefik 用 HTTP 验证向 Let's Encrypt 申请和续期证书，Let's Encrypt 必须能直接访问到东京机。
@@ -126,7 +126,7 @@ DNS 在 Cloudflare：
 ## 7. 已知限制
 
 - **单点**：官网和 API 在同一台机器上，机器故障时一起不可用。
-- **没有 CDN**：页面和图片优化都从东京直接返回，离东京远的访客会慢一些。原图在 `cdn.philoart.io`，不受影响。
+- **没有 CDN**：页面和图片优化都从东京直接返回，离东京远的访客会慢一些。原图在 `cdn.curay.org`，不受影响。
 - **没有预览环境**：push 到 `main` 即上生产。
 - **lockfile 要在 Linux 上验证**：改依赖后在 Linux（容器或 CI）里跑一次 `npm ci`。Windows 上能过，不代表 Docker 里也能过。
 
@@ -136,6 +136,8 @@ DNS 在 Cloudflare：
 
 另一种做法是用 Cloudflare Workers 跑服务端渲染，但需要付费套餐（免费版每次请求只有 10ms CPU），还要单独配置 ISR 缓存和图片优化，而且每次渲染都要跨网络请求东京的 API。最后选了东京 Node：上传后马上能访问，查 API 走本机，也不需要额外费用。
 
+
+> 本节是当时的记录，域名保留原样。2026-12-19 起站点域名由 `philoart.io` 改为 `curay.org`（API `api.curay.org`，图片 `cdn.curay.org`）。
 ## 9. 迁移记录（2026-11-20）
 
 ### 9.1 起因
